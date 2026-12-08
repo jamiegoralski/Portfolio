@@ -95,3 +95,23 @@
 .case-study .compact-hero>.intro{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:70ch;margin:16px 0 0;letter-spacing:-.015em}
 .case-study .compact-hero .button{margin-top:18px}
 @media(max-width:700px){.case-study .compact-hero{padding:16px 0 18px}}
+
+
+/* Shared project overview: put the most useful facts near the top of every case study. */
+.case-study .case-overview{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
+  margin:0 0 34px;padding:22px 24px;background:#f5f5f2;border:1px solid #e1e2dc;border-radius:14px;
+}
+.case-study .case-overview>div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.case-study .case-overview dt{font-size:12px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:#65675f}
+.case-study .case-overview dd{margin:0;font-size:17px;line-height:1.45;color:#211f20;text-wrap:pretty}
+.case-study .cover{width:100%;max-width:1120px;margin:0 auto 22px}
+.case-study .case-nav{margin-top:0;padding-top:4px}
+.case-study .case-nav a{color:#454740;text-underline-offset:5px}
+.case-study .case-nav a:hover{color:#111}
+@media(max-width:700px){
+  .case-study .case-overview{grid-template-columns:1fr;gap:16px;margin-bottom:26px;padding:20px}
+  .case-study .case-overview>div{padding-bottom:14px;border-bottom:1px solid #dedfd8}
+  .case-study .case-overview>div:last-child{padding-bottom:0;border-bottom:0}
+  .case-study .case-overview dd{font-size:16px}
+}
