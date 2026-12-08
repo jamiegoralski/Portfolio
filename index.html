@@ -932,27 +932,6 @@ html,body,.top,footer{background-color:#ffffff}
 }
 </style>
 <link rel="stylesheet" href="wave-pattern.css?v=20261117-squares">
-
-<style id="selected-work-refresh-preview">
-  /* Selected Work refresh preview: consistent card proportions and glanceable project facts. */
-  #work .grid{align-items:stretch;gap:42px 28px}
-  #work .project{display:flex;flex-direction:column;min-width:0;height:100%}
-  #work .project .visual{width:100%;aspect-ratio:1.48/1}
-  #work .project .project-index{margin:20px 0 8px;font-size:11px;letter-spacing:.11em;color:#777971}
-  #work .project h3{margin:0 0 7px;font-size:clamp(20px,2vw,25px);line-height:1.25;text-align:left}
-  #work .project-category{margin:0;color:#65675f;font-size:14px;line-height:1.5;text-align:left}
-  #work .project-snapshot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:17px 0;margin:18px 0;border-block:1px solid #d8d9d3}
-  #work .project-snapshot span{display:flex;min-width:0;flex-direction:column;gap:4px}
-  #work .project-snapshot strong{font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.02em;color:#20211e}
-  #work .project-snapshot small{font-size:12px;line-height:1.35;color:#686a63}
-  #work .project-about{display:flex;flex:1;flex-direction:column}
-  #work .project-about>p{font-size:15px;line-height:1.65;text-align:left;margin:0 0 16px}
-  #work .project-about .project-action{margin-top:auto;padding-top:10px;border-top:1px solid #d8d9d3}
-  #work .project-action a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;text-decoration:none}
-  #work .project-action a:hover{text-decoration:underline;text-underline-offset:5px}
-  @media(max-width:700px){#work .project-snapshot{gap:8px}#work .project-snapshot small{font-size:11px}}
-  @media(max-width:520px){#work .project .visual{aspect-ratio:1.35/1}#work .project-snapshot{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0}}
-</style>
 </head>
 
 <body id="home">
@@ -1002,15 +981,40 @@ html,body,.top,footer{background-color:#ffffff}
       </h2>
 
       <div class="grid">
-<article class="project">
+        <article class="project">
+          <a class="visual signage project-photo" href="digital-signage.html">
+            <img src="images/phx-wok-tv-example.png"
+                 onerror="this.onerror=null;this.removeAttribute('srcset');this.src='images/phx-wok-promo.png';"
+                 alt="PHX Wok architectural mockup with digital menu and promotional displays at Phoenix Convention Center"
+                 width="1672" height="941" loading="eager" fetchpriority="high">
+          </a>
+
+          <p class="project-index">01 / DIGITAL SIGNAGE</p>
+          <h3>
+  <a href="digital-signage.html">Phoenix Convention Center Digital Signage <span class="link-arrow" aria-hidden="true">↗</span></a>
+</h3>
+          <p class="project-category">55+ displays · Three venues · Design through deployment</p>
+
+          <div class="project-about">
+            
+            <p>
+              I led and managed the full transition of our 55+ display
+              network to OptiSigns. I continue to design, schedule, publish,
+              and maintain content across Phoenix Convention Center,
+              Symphony Hall, and Orpheum Theatre—from the initial creative
+              request through final screen verification.
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
           <a class="visual web project-photo menu-studio-preview" href="menu-studio.html" aria-label="View the Aventura Menu Studio case study">
             <img src="images/menu-studio-light-grey.webp" alt="Aventura Menu Studio displayed on a laptop and iPhone" width="1600" height="1200" loading="lazy" decoding="async">
           </a>
 
-          <p class="project-index">01 / MENU STUDIO</p>
+          <p class="project-index">02 / MENU STUDIO</p>
           <h3><a href="menu-studio.html">Aventura Menu Studio <span class="link-arrow" aria-hidden="true">↗</span></a></h3>
           <p class="project-category">UX design · Front-end development · Workflow automation</p>
-          <div class="project-snapshot" aria-label="Project highlights"><span><strong>801+</strong><small>menu items</small></span><span><strong>4</strong><small>teams supported</small></span><span><strong>Mobile</strong><small>responsive tool</small></span></div>
 
           <div class="project-about">
             
@@ -1025,55 +1029,21 @@ html,body,.top,footer{background-color:#ffffff}
                 Explore Menu Studio <span class="link-arrow" aria-hidden="true">↗</span>
               </a>
             </p>
-          <p class="project-action"><a href="menu-studio.html">View case study <span aria-hidden="true">↗</span></a></p>
           </div>
         </article>
 
-<article class="project"><a class="visual project-photo recruitment-preview" href="recruitment-campaign.html" aria-label="View the Aramark Recruitment Marketing Campaign case study"><img src="images/recruitment/campaign-cover.svg" alt="Aramark recruitment campaign with job fair messaging and application QR code" width="2000" height="1600" loading="lazy" decoding="async"></a><p class="project-index">02 / RECRUITMENT MARKETING</p>
-          <h3><a href="recruitment-campaign.html">Aramark Recruitment Marketing Campaign <span class="link-arrow" aria-hidden="true">↗</span></a></h3><p class="project-category">Recruitment marketing · HTML email · Print &amp; digital signage</p>
-          <div class="project-snapshot" aria-label="Project highlights"><span><strong>250</strong><small>candidates screened</small></span><span><strong>85</strong><small>hired</small></span><span><strong>3</strong><small>connected formats</small></span></div><div class="project-about">
-            <p>A coordinated recruitment campaign for Aramark’s hiring event at Phoenix Convention Center, combining print collateral, four digital signage variations, and branded HTML email for desktop and mobile.</p><p class="project-action"><a href="recruitment-campaign.html">View case study <span aria-hidden="true">↗</span></a></p>
-          </div></article>
+        <article class="project"><a class="visual project-photo recruitment-preview" href="recruitment-campaign.html" aria-label="View the Aramark Recruitment Marketing Campaign case study"><img src="images/recruitment/campaign-cover.svg" alt="Aramark recruitment campaign with job fair messaging and application QR code" width="2000" height="1600" loading="lazy" decoding="async"></a><p class="project-index">03 / RECRUITMENT MARKETING</p>
+          <h3><a href="recruitment-campaign.html">Aramark Recruitment Marketing Campaign <span class="link-arrow" aria-hidden="true">↗</span></a></h3><p class="project-category">Recruitment marketing · HTML email · Print &amp; digital signage</p><div class="project-about">
+            <p>A coordinated recruitment campaign for Aramark’s hiring event at Phoenix Convention Center, combining print collateral, four digital signage variations, and branded HTML email for desktop and mobile.</p></div></article>
 
-<article class="project">
-          <a class="visual signage project-photo" href="digital-signage.html">
-            <img src="images/phx-wok-tv-example.png"
-                 onerror="this.onerror=null;this.removeAttribute('srcset');this.src='images/phx-wok-promo.png';"
-                 alt="PHX Wok architectural mockup with digital menu and promotional displays at Phoenix Convention Center"
-                 width="1672" height="941" loading="eager" fetchpriority="high">
-          </a>
-
-          <p class="project-index">03 / DIGITAL SIGNAGE</p>
-          <h3>
-  <a href="digital-signage.html">Phoenix Convention Center Digital Signage <span class="link-arrow" aria-hidden="true">↗</span></a>
-</h3>
-          <p class="project-category">55+ displays · Three venues · Design through deployment</p>
-          <div class="project-snapshot" aria-label="Project highlights"><span><strong>55+</strong><small>displays</small></span><span><strong>3</strong><small>venues</small></span><span><strong>End-to-end</strong><small>platform transition</small></span></div>
-
-          <div class="project-about">
-            
-            <p>
-              I led and managed the full transition of our 55+ display
-              network to OptiSigns. I continue to design, schedule, publish,
-              and maintain content across Phoenix Convention Center,
-              Symphony Hall, and Orpheum Theatre—from the initial creative
-              request through final screen verification.
-            </p>
-          <p class="project-action"><a href="digital-signage.html">View case study <span aria-hidden="true">↗</span></a></p>
-          </div>
-        </article>
-
-<article class="project">
+        <article class="project">
           <a class="visual project-photo asu-catering-preview" href="asu-catering.html" aria-label="View the ASU Football Season catering signage case study"><img src="images/asu-catering/signage-collection.png" alt="ASU catering menu signs in coordinated light and dark designs" width="3840" height="2400" loading="lazy" decoding="async"></a>
           <p class="project-index">04 / CATERING SIGNAGE</p>
           <h3><a href="asu-catering.html">ASU Catering Signage <span class="link-arrow" aria-hidden="true">↗</span></a></h3>
           <p class="project-category">Catering · Signage · Print production</p>
-          <div class="project-snapshot" aria-label="Project highlights"><span><strong>2025</strong><small>football season</small></span><span><strong>Menu signs</strong><small>& buffet cards</small></span><span><strong>Design</strong><small>through production</small></span></div>
           <div class="project-about">
-            <p>Allergen-aware buffet signage, branded graphics, and individual buffet cards designed and produced for Aramark’s catering operations during the 2025 ASU football season.</p><p class="project-action"><a href="asu-catering.html">View case study <span aria-hidden="true">↗</span></a></p>
-          </div>
+            <p>Allergen-aware buffet signage, branded graphics, and individual buffet cards designed and produced for Aramark’s catering operations during the 2025 ASU football season.</p></div>
         </article>
-      
       </div>
     </section>
 
