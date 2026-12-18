@@ -932,6 +932,27 @@ html,body,.top,footer{background-color:#ffffff}
 }
 </style>
 <link rel="stylesheet" href="wave-pattern.css?v=20261117-squares">
+<style>
+#design-requests{margin-top:clamp(44px,6vw,80px);padding-top:24px;border-top:1px solid #ffffff38;scroll-margin-top:90px}
+#design-requests .dr-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+#design-requests h3{font-size:clamp(26px,3vw,40px);font-weight:500;line-height:1.12;letter-spacing:-.035em;margin:8px 0 18px}
+#design-requests .dr-copy{font-size:16px;line-height:1.62;margin:12px 0;max-width:58ch}
+#design-requests figure{margin:0;background:#191a1a;border:1px solid #ffffff26;border-radius:16px;padding:clamp(12px,2vw,28px);min-width:0}
+#design-requests figcaption{font:13px/1.5 var(--label-font,monospace);color:#e7e6df}
+#design-requests .dr-bars{display:flex;gap:2%;margin:24px 0 0;padding:0;list-style:none}
+#design-requests .dr-bars li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;font:12px/1.4 var(--label-font,monospace);color:#eee}
+#design-requests .dr-bars i{width:80%;max-width:42px;background:#868f90;border-radius:4px 4px 0 0}
+#design-requests .dr-bars .dr-peak i{background:#b8ebce}
+#design-requests .dr-peak b{color:#b8ebce}
+#design-requests details{margin-top:24px;border-top:1px solid #ffffff38}
+#design-requests summary{cursor:pointer;padding:18px 0;font-size:17px;text-align:left}
+#design-requests summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#design-requests dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin:0}
+#design-requests dl div{display:grid;align-content:start;line-height:1.6;gap:8px;border-bottom:1px solid #ffffff25;padding:10px 0;font-size:15px}
+#design-requests dd{margin:0;color:var(--muted)}
+#design-requests .dr-note{margin:16px 0 0;font-size:14px;line-height:1.6}
+@media(max-width:800px){#design-requests .dr-layout,#design-requests dl{grid-template-columns:minmax(0,1fr);gap:0}#design-requests figure{margin-top:14px}}
+</style>
 </head>
 
 <body id="home">
@@ -1045,6 +1066,37 @@ html,body,.top,footer{background-color:#ffffff}
             <p>Allergen-aware buffet signage, branded graphics, and individual buffet cards designed and produced for Aramark’s catering operations during the 2025 ASU football season.</p></div>
         </article>
       </div>
+
+      <article id="design-requests" aria-labelledby="dr-title">
+        <div class="dr-layout">
+          <div>
+            <p class="project-index">05 / MARKETING OPERATIONS</p>
+            <h3 id="dr-title">Inside the Design Shop</h3>
+            <p class="dr-copy">“Can you update the menu?” is a starting point. Before I design, I need to know where the menu will appear, who can approve the copy and when the final artwork needs to be ready.</p>
+            <p class="dr-copy">I use SharePoint to collect design briefs, then group requests by deliverable and due date. Looking at the week this way helps me spot overlapping deadlines and decide which proofs to send out first.</p>
+          </div>
+          <figure>
+            <figcaption>Requests due each day · Fictional example</figcaption>
+            <ul class="dr-bars" role="list">
+              <li><b>3</b><i aria-hidden="true" style="height:54px"></i>Mon</li>
+              <li><b>5</b><i aria-hidden="true" style="height:90px"></i>Tue</li>
+              <li class="dr-peak"><b>8</b><i aria-hidden="true" style="height:144px"></i>Wed</li>
+              <li><b>4</b><i aria-hidden="true" style="height:72px"></i>Thu</li>
+              <li><b>2</b><i aria-hidden="true" style="height:36px"></i>Fri</li>
+            </ul>
+            <p class="dr-note">In this example, eight requests are due Wednesday. I’d send print proofs on Monday to leave Tuesday for revisions and production.</p>
+          </figure>
+        </div>
+        <details>
+          <summary>Explore three sample design briefs</summary>
+          <dl>
+            <div><dt>Digital menu</dt><dd>Update a rotating café screen. Confirm prices, screen orientation and the time the new menu should appear.</dd></div>
+            <div><dt>Event poster</dt><dd>Prepare a lobby poster. Check the venue name, print dimensions and installation time before sending the proof.</dd></div>
+            <div><dt>Email invitation</dt><dd>Design a mobile invitation. Verify the registration link, preview the subject line and confirm the send date.</dd></div>
+          </dl>
+          <p class="dr-note">For reporting, I separate the date a design is needed from the date it’s delivered. Measuring turnaround also requires a submission timestamp.</p>
+        </details>
+      </article>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-heading">
