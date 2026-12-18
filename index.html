@@ -947,9 +947,9 @@ html,body,.top,footer{background-color:#ffffff}
 #design-requests details{margin-top:24px;border-top:1px solid #ffffff38}
 #design-requests summary{cursor:pointer;padding:18px 0;font-size:17px;text-align:left}
 #design-requests summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-#design-requests dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin:0}
-#design-requests dl div{display:grid;align-content:start;line-height:1.6;gap:8px;border-bottom:1px solid #ffffff25;padding:10px 0;font-size:15px}
-#design-requests dd{margin:0;color:var(--muted)}
+#design-requests dl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0}
+#design-requests dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff25;padding:10px 0;font-size:15px}
+#design-requests dd{margin:0;font-variant-numeric:tabular-nums}
 #design-requests .dr-note{margin:16px 0 0;font-size:14px;line-height:1.6}
 @media(max-width:800px){#design-requests .dr-layout,#design-requests dl{grid-template-columns:minmax(0,1fr);gap:0}#design-requests figure{margin-top:14px}}
 </style>
@@ -1072,29 +1072,40 @@ html,body,.top,footer{background-color:#ffffff}
           <div>
             <p class="project-index">05 / MARKETING OPERATIONS</p>
             <h3 id="dr-title">Inside the Design Shop</h3>
-            <p class="dr-copy">“Can you update the menu?” is a starting point. Before I design, I need to know where the menu will appear, who can approve the copy and when the final artwork needs to be ready.</p>
-            <p class="dr-copy">I use SharePoint to collect design briefs, then group requests by deliverable and due date. Looking at the week this way helps me spot overlapping deadlines and decide which proofs to send out first.</p>
+            <p class="dr-copy">I use SharePoint to collect design requests at Aventura Catering. Each brief brings the deadline, artwork and production details together. To see when the team’s workload peaks, I grouped <strong>529 requests</strong> by deliverable and due date.</p>
+            <p class="dr-copy">Gifts and custom merchandise made up the largest category, with 100 requests. For those jobs, I’d check material availability and allow time for proof approvals before scheduling production.</p>
           </div>
           <figure>
-            <figcaption>Requests due each day · Fictional example</figcaption>
+            <figcaption>Requests by due month · April–November 2026</figcaption>
             <ul class="dr-bars" role="list">
-              <li><b>3</b><i aria-hidden="true" style="height:54px"></i>Mon</li>
-              <li><b>5</b><i aria-hidden="true" style="height:90px"></i>Tue</li>
-              <li class="dr-peak"><b>8</b><i aria-hidden="true" style="height:144px"></i>Wed</li>
-              <li><b>4</b><i aria-hidden="true" style="height:72px"></i>Thu</li>
-              <li><b>2</b><i aria-hidden="true" style="height:36px"></i>Fri</li>
+              <li><b>69</b><i aria-hidden="true" style="height:86px"></i>Apr</li>
+              <li><b>72</b><i aria-hidden="true" style="height:90px"></i>May</li>
+              <li><b>39</b><i aria-hidden="true" style="height:49px"></i>Jun</li>
+              <li><b>28</b><i aria-hidden="true" style="height:35px"></i>Jul</li>
+              <li><b>59</b><i aria-hidden="true" style="height:74px"></i>Aug</li>
+              <li><b>46</b><i aria-hidden="true" style="height:58px"></i>Sep</li>
+              <li class="dr-peak"><b>116</b><i aria-hidden="true" style="height:145px"></i>Oct</li>
+              <li><b>47</b><i aria-hidden="true" style="height:59px"></i>Nov</li>
             </ul>
-            <p class="dr-note">In this example, eight requests are due Wednesday. I’d send print proofs on Monday to leave Tuesday for revisions and production.</p>
+            <p class="dr-note">October had 116 requests due, up from 46 in September. That’s a 152% increase in one month.</p>
           </figure>
         </div>
         <details>
-          <summary>Explore three sample design briefs</summary>
+          <summary>See the breakdown of 529 requests by category</summary>
           <dl>
-            <div><dt>Digital menu</dt><dd>Update a rotating café screen. Confirm prices, screen orientation and the time the new menu should appear.</dd></div>
-            <div><dt>Event poster</dt><dd>Prepare a lobby poster. Check the venue name, print dimensions and installation time before sending the proof.</dd></div>
-            <div><dt>Email invitation</dt><dd>Design a mobile invitation. Verify the registration link, preview the subject line and confirm the send date.</dd></div>
+            <div><dt>Gifts &amp; custom merchandise</dt><dd>100</dd></div>
+            <div><dt>Labels &amp; stickers</dt><dd>79</dd></div>
+            <div><dt>Signs, displays &amp; wraps</dt><dd>74</dd></div>
+            <div><dt>Menus &amp; food signage</dt><dd>70</dd></div>
+            <div><dt>Edible printing &amp; drink logos</dt><dd>47</dd></div>
+            <div><dt>Name tags</dt><dd>46</dd></div>
+            <div><dt>Print, graphics &amp; QR codes</dt><dd>40</dd></div>
+            <div><dt>Event &amp; shop support</dt><dd>25</dd></div>
+            <div><dt>Other or unclear</dt><dd>21</dd></div>
+            <div><dt>TVs &amp; digital signage</dt><dd>18</dd></div>
+            <div><dt>Photography &amp; headshots</dt><dd>9</dd></div>
           </dl>
-          <p class="dr-note">For reporting, I separate the date a design is needed from the date it’s delivered. Measuring turnaround also requires a submission timestamp.</p>
+          <p class="dr-note">I estimated one primary category per request from the brief. The December 2026 snapshot includes 502 requests marked complete, 23 cancelled and 4 open. I excluded eight test entries. The chart shows the eight full months available. The total also includes 14 requests due in March, 37 in December and two in 2027. Due dates show planned demand. Measuring turnaround would also require submission and completion timestamps.</p>
         </details>
       </article>
     </section>
