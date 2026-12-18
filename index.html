@@ -944,6 +944,9 @@ html,body,.top,footer{background-color:#ffffff}
 #design-requests .dr-bars i{width:80%;max-width:42px;background:#868f90;border-radius:4px 4px 0 0}
 #design-requests .dr-bars .dr-peak i{background:#b8ebce}
 #design-requests .dr-peak b{color:#b8ebce}
+#design-requests .dr-forecast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 32px;margin-top:28px;border-top:1px solid #ffffff38;padding-top:22px;font-size:16px;line-height:1.5}
+#design-requests .dr-forecast strong{display:block;color:#b8ebce;font-size:32px;letter-spacing:-.03em}
+#design-requests .dr-forecast .dr-note{margin-top:8px}
 #design-requests details{margin-top:24px;border-top:1px solid #ffffff38}
 #design-requests summary{cursor:pointer;padding:18px 0;font-size:17px;text-align:left}
 #design-requests summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -1071,9 +1074,9 @@ html,body,.top,footer{background-color:#ffffff}
         <div class="dr-layout">
           <div>
             <p class="project-index">05 / MARKETING OPERATIONS</p>
-            <h3 id="dr-title">Inside the Design Shop</h3>
-            <p class="dr-copy">I use SharePoint to collect design requests at Aventura Catering. Each brief brings the deadline, artwork and production details together. To see when the team’s workload peaks, I grouped <strong>529 requests</strong> by deliverable and due date.</p>
-            <p class="dr-copy">Gifts and custom merchandise made up the largest category, with 100 requests. For those jobs, I’d check material availability and allow time for proof approvals before scheduling production.</p>
+            <h3 id="dr-title">476 design requests in 8 months</h3>
+            <p class="dr-copy">I built a SharePoint request form for Aventura Catering’s Design Shop and used Power Automate to email the team each brief, flag urgent deadlines and link directly to the artwork.</p>
+            <p class="dr-copy">From April through November 2026, the team averaged <strong>59.5 requests due per month</strong>. By December 18, the team had completed <strong>454 of 476 requests (95.4%)</strong>. Of the remaining requests, 21 were cancelled and one was still open.</p>
           </div>
           <figure>
             <figcaption>Requests by due month · April–November 2026</figcaption>
@@ -1087,25 +1090,29 @@ html,body,.top,footer{background-color:#ffffff}
               <li class="dr-peak"><b>116</b><i aria-hidden="true" style="height:145px"></i>Oct</li>
               <li><b>47</b><i aria-hidden="true" style="height:59px"></i>Nov</li>
             </ul>
-            <p class="dr-note">October had 116 requests due, up from 46 in September. That’s a 152% increase in one month.</p>
+            <p class="dr-note">October alone accounted for nearly a quarter of the eight-month workload, with 116 requests due.</p>
           </figure>
         </div>
+        <div class="dr-forecast">
+          <div><strong>About 550</strong> requests projected by December 31, 2026<p class="dr-note">The tracker showed 527 requests due from March 20 through December 31. At the eight-month average, I estimated about 25 more for the final 13 days of December.</p></div>
+          <div><strong>714</strong> requests at the same pace over 12 months<p class="dr-note">I multiplied the monthly average of 59.5 by 12 to estimate a full year of demand for staffing and production planning.</p></div>
+        </div>
         <details>
-          <summary>See the breakdown of 529 requests by category</summary>
+          <summary>See the breakdown of 476 requests by category</summary>
           <dl>
-            <div><dt>Gifts &amp; custom merchandise</dt><dd>100</dd></div>
-            <div><dt>Labels &amp; stickers</dt><dd>79</dd></div>
-            <div><dt>Signs, displays &amp; wraps</dt><dd>74</dd></div>
-            <div><dt>Menus &amp; food signage</dt><dd>70</dd></div>
+            <div><dt>Gifts &amp; custom merchandise</dt><dd>88</dd></div>
+            <div><dt>Labels &amp; stickers</dt><dd>75</dd></div>
+            <div><dt>Signs, displays &amp; wraps</dt><dd>61</dd></div>
+            <div><dt>Menus &amp; food signage</dt><dd>59</dd></div>
             <div><dt>Edible printing &amp; drink logos</dt><dd>47</dd></div>
-            <div><dt>Name tags</dt><dd>46</dd></div>
-            <div><dt>Print, graphics &amp; QR codes</dt><dd>40</dd></div>
+            <div><dt>Name tags</dt><dd>42</dd></div>
+            <div><dt>Print, graphics &amp; QR codes</dt><dd>37</dd></div>
             <div><dt>Event &amp; shop support</dt><dd>25</dd></div>
-            <div><dt>Other or unclear</dt><dd>21</dd></div>
-            <div><dt>TVs &amp; digital signage</dt><dd>18</dd></div>
-            <div><dt>Photography &amp; headshots</dt><dd>9</dd></div>
+            <div><dt>Other or unclear</dt><dd>18</dd></div>
+            <div><dt>TVs &amp; digital signage</dt><dd>16</dd></div>
+            <div><dt>Photography &amp; headshots</dt><dd>8</dd></div>
           </dl>
-          <p class="dr-note">I estimated one primary category per request from the brief. The December 2026 snapshot includes 502 requests marked complete, 23 cancelled and 4 open. I excluded eight test entries. The chart shows the eight full months available. The total also includes 14 requests due in March, 37 in December and two in 2027. Due dates show planned demand. Measuring turnaround would also require submission and completion timestamps.</p>
+          <p class="dr-note">I assigned one primary category to each brief and excluded eight test entries. The chart and category totals use requested due dates from April 1 through November 30, 2026. The year-end estimate also includes March and December. These dates show planned demand. The export did not include the timestamps needed to measure turnaround.</p>
         </details>
       </article>
     </section>
