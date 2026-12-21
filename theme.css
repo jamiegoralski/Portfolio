@@ -121,3 +121,46 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
   #home .project h3 .link-arrow{transition:none}
   #home .project:hover h3 .link-arrow{transform:none}
 }
+
+/* Periwinkle accents across the portfolio and journal. */
+@media screen {
+  html[data-theme="dark"] {
+    --periwinkle: #99acff;
+    --periwinkle-hover: #bdc9ff;
+  }
+  html[data-theme="dark"] #home .project-index,
+  html[data-theme="dark"] #home .section-heading,
+  html[data-theme="dark"] #home #about .expertise h3,
+  html[data-theme="dark"] body .eyebrow,
+  html[data-theme="dark"] .post-meta time,
+  html[data-theme="dark"] nav a[aria-current="page"],
+  html[data-theme="dark"] .back-link .link-arrow,
+  html[data-theme="dark"] #design-requests .dr-stats div:nth-child(3) strong,
+  html[data-theme="dark"] #design-requests .dr-bars .dr-peak button,
+  html[data-theme="dark"] #design-requests summary::after {
+    color: var(--periwinkle);
+  }
+  html[data-theme="dark"] #design-requests .dr-bars .dr-peak i {
+    background: var(--periwinkle);
+  }
+  html[data-theme="dark"] #design-requests .dr-bars button:is(:hover,:focus-visible) i {
+    background: var(--periwinkle-hover);
+  }
+  html[data-theme="dark"] #design-requests summary:hover::after,
+  html[data-theme="dark"] body :is(nav,.project,.case-nav,.collection-links,.post-list,.footer-bottom) a:not(.button):is(:hover,:focus-visible),
+  html[data-theme="dark"] body a:is(.back-link,.dr-link,.read-more):is(:hover,:focus-visible),
+  html[data-theme="dark"] #contact.portfolio-footer .contact-action:is(:hover,:focus-visible) {
+    color: var(--periwinkle-hover);
+  }
+  html[data-theme="dark"] #contact.portfolio-footer .contact-action[href^="mailto:"] {
+    background: var(--periwinkle);
+    border-color: var(--periwinkle);
+    color: #171717;
+  }
+  html[data-theme="dark"] #contact.portfolio-footer .contact-action[href^="mailto:"]:is(:hover,:focus-visible) {
+    background: var(--periwinkle-hover);
+    border-color: var(--periwinkle-hover);
+  }
+  html[data-theme="dark"] #contact.portfolio-footer .contact-action .link-arrow {color:inherit}
+  html[data-theme="dark"] #contact.portfolio-footer .contact-action:focus-visible {outline:2px solid var(--periwinkle-hover);outline-offset:4px}
+}
