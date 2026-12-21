@@ -127,12 +127,15 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
   html[data-theme="dark"] {
     --periwinkle: #99acff;
     --periwinkle-hover: #bdc9ff;
+    --accent-wash: rgba(153,172,255,.09);
+    --accent-rule: rgba(153,172,255,.55);
+    --label-font: ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   }
   html[data-theme="dark"] #home .project-index,
   html[data-theme="dark"] #home .section-heading,
-  html[data-theme="dark"] #home #about .expertise h3,
+  html[data-theme="dark"] .resume-content .hero > .intro,
+  html[data-theme="dark"] .resume-content li::marker,
   html[data-theme="dark"] body .eyebrow,
-  html[data-theme="dark"] .post-meta time,
   html[data-theme="dark"] nav a[aria-current="page"],
   html[data-theme="dark"] .back-link .link-arrow,
   html[data-theme="dark"] #design-requests .dr-stats div:nth-child(3) strong,
@@ -163,4 +166,53 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
   }
   html[data-theme="dark"] #contact.portfolio-footer .contact-action .link-arrow {color:inherit}
   html[data-theme="dark"] #contact.portfolio-footer .contact-action:focus-visible {outline:2px solid var(--periwinkle-hover);outline-offset:4px}
+
+  /* Use one typographic treatment for the small labels above titles. */
+  html[data-theme="dark"] body :is(.hero,.article-header,.blog-header,.section,.related-project) .eyebrow,
+  html[data-theme="dark"] #home .project-index,
+  html[data-theme="dark"] .article-body :is(.request-step,.request-action-type,.request-receipt .request-receipt-label) {
+    font: 500 12px/1.6 var(--label-font);
+    letter-spacing: .075em;
+    text-transform: uppercase;
+    color: var(--periwinkle);
+  }
+
+  /* Align a short accent with the existing section dividers. */
+  html[data-theme="dark"] :is(.resume-content > .section,#design-requests,#home .work,#home #about,.case-study main > .section) {
+    position: relative;
+  }
+  html[data-theme="dark"] :is(.resume-content > .section,#design-requests,#home .work,#home #about,.case-study main > .section)::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 44px;
+    height: 2px;
+    background: var(--periwinkle);
+    pointer-events: none;
+  }
+  html[data-theme="dark"] #home .scroll-progress {background: var(--periwinkle)}
+  html[data-theme="dark"] #home .project h3 .link-arrow,
+  html[data-theme="dark"] :is(.post-list,.article-end,.case-nav) .link-arrow {
+    color: var(--periwinkle);
+  }
+  html[data-theme="dark"] :is(.resume-content,.article-body,.related-project) a:not(.button),
+  html[data-theme="dark"] #design-requests .dr-link {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .24em;
+  }
+  html[data-theme="dark"] :is(.resume-content,.article-body,.related-project) a:not(.button):is(:hover,:focus-visible) {
+    color: var(--periwinkle-hover);
+    text-decoration-color: currentColor;
+  }
+  html[data-theme="dark"] #design-requests summary,
+  html[data-theme="dark"] .article-body .request-receipt {
+    background: var(--accent-wash);
+  }
+  html[data-theme="dark"] #design-requests details[open] summary,
+  html[data-theme="dark"] #design-requests summary:hover {background:rgba(153,172,255,.16)}
+  html[data-theme="dark"] :is(a,button,summary):focus-visible {outline-color:var(--periwinkle-hover)}
+  html[data-theme="dark"] ::selection {color:#171717;background:var(--periwinkle-hover)}
 }
