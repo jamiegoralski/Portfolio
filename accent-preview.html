@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Accent preview · Jamie Goralski</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#202020;color:#f5f3ef;font:14px/1.4 system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;color-scheme:dark}
+header{background:#151515;border-bottom:1px solid #424242;padding:14px clamp(16px,3vw,50px);display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+strong{font-weight:550;font-size:16px} small,code{color:#bcbab5;font:12px/1.6 ui-monospace,monospace;display:block}
+select{font:inherit;color:inherit;border:1px solid #555;background:#252525;border-radius:9px;padding:10px;cursor:pointer;max-width:100%}
+#colors{display:flex;gap:4px}
+button{width:44px;height:44px;display:grid;place-items:center;border:0;padding:0;background:none;border-radius:50%;cursor:pointer}
+button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--swatch)}
+button:hover::before{transform:scale(1.08)}
+button[aria-pressed=true]::before{box-shadow:0 0 0 3px #151515,0 0 0 5px var(--swatch)}
+:focus-visible{outline:2px solid white;outline-offset:2px}
+output{min-width:125px;display:block}
+iframe{width:100%;flex:1;min-height:0;border:0}
+@media(max-width:900px){header{display:grid;grid-template-columns:1fr auto;gap:10px 12px}#colors{grid-row:2;grid-column:1/-1;justify-content:center}output{text-align:right}header>div:first-child{display:none}select{min-width:0}button{width:min(44px,13vw)}}
+</style>
+<header>
+<div><strong>Accent preview</strong><small>Jamie Goralski</small></div>
+<select aria-label="Preview page" id="page">
+<option value="index.html#design-requests">Design Shop</option>
+<option value="index.html#work">Selected work</option>
+<option value="resume.html">Résumé</option>
+<option value="blog-marketing-automation-workflows.html#my-power-automate-flow">Dog blog · workflow</option>
+<option value="blog-marketing-automation-workflows.html#results-and-takeaways">Dog blog · results</option>
+<option value="index.html#contact">Contact</option>
+</select>
+<div id="colors" role="group" aria-label="Accent colors"></div>
+<output aria-live="polite"><strong></strong><code></code></output>
+</header>
+<iframe title="Portfolio preview"></iframe>
+<script>
+const options = [
+ ['Periwinkle','#99ACFF'],['Sea glass','#83DCC8'],['Pistachio','#C5D6A4'],
+ ['Butter','#F4E49B'],['Persimmon','#FF9277'],['Dusty rose','#ECA8BE']
+];
+const frame=document.querySelector('iframe'), page=document.querySelector('select'), group=document.querySelector('#colors');
+let current=0;
+function paint(){
+ const doc=frame.contentDocument;
+ if(!doc || !doc.documentElement)return;
+ const hex=options[current][1], rgb=hex.match(/[a-f0-9]{2}/ig).map(x=>parseInt(x,16));
+ const style=doc.documentElement.style;
+ style.setProperty('--periwinkle',hex);
+ style.setProperty('--periwinkle-hover',current===0?'#BDC9FF':'rgb('+rgb.map(x=>Math.round(x+(255-x)*.36))+')');
+ style.setProperty('--accent-wash','rgba('+rgb+',.09)');
+ style.setProperty('--accent-rule','rgba('+rgb+',.55)');
+ let sheet=doc.getElementById('preview-tones');
+ if(!sheet){sheet=doc.createElement('style');sheet.id='preview-tones';doc.head.append(sheet)}
+ sheet.textContent='html[data-theme="dark"] #design-requests details[open] summary,html[data-theme="dark"] #design-requests summary:hover{background:rgba('+rgb+',.16)}';
+}
+function pick(i){
+ current=i;
+ const [name,hex]=options[i];
+ document.querySelector('output strong').textContent=name;
+ document.querySelector('output code').textContent=hex;
+ Array.from(group.children).forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));
+ history.replaceState(null,'','#'+page.selectedIndex+'-'+i);
+ paint();
+}
+options.forEach(([name,hex],i)=>{
+ const btn=document.createElement('button');
+ btn.title=name+' '+hex;
+ btn.setAttribute('aria-label',name);
+ btn.style.setProperty('--swatch',hex);
+ btn.onclick=()=>pick(i);
+ group.append(btn);
+});
+const start=location.hash.slice(1).split('-').map(Number);
+if(page.options[start[0]])page.selectedIndex=start[0];
+frame.onload=paint;
+page.onchange=()=>{frame.src=page.value;pick(current)};
+pick(options[start[1]]?start[1]:0);
+frame.src=page.value;
+</script>
+</html>
