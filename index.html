@@ -933,35 +933,48 @@ html,body,.top,footer{background-color:#ffffff}
 </style>
 <link rel="stylesheet" href="wave-pattern.css?v=20261117-squares">
 <style>
-#design-requests{margin-top:clamp(44px,6vw,80px);padding-top:24px;border-top:1px solid #ffffff38;scroll-margin-top:90px}
-#design-requests .dr-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-#design-requests h3{font-size:clamp(26px,3vw,40px);font-weight:500;line-height:1.12;letter-spacing:-.035em;margin:8px 0 18px}
-#design-requests .dr-copy{font-size:16px;line-height:1.62;margin:12px 0;max-width:58ch}
-#design-requests figure{margin:0;background:var(--background);border:1px solid #ffffff26;border-radius:16px;padding:clamp(12px,2vw,28px);min-width:0}
-#design-requests figcaption{font:13px/1.5 var(--label-font,monospace);color:var(--accent)}
-#design-requests .dr-bars{display:flex;gap:2%;margin:24px 0 0;padding:0;list-style:none}
-#design-requests .dr-bars li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;font:12px/1.4 var(--label-font,monospace);color:var(--accent)}
-#design-requests .dr-bars i{width:80%;max-width:42px;background:#888681;border-radius:4px 4px 0 0}
+#design-requests{--rule:1px solid #ffffff30;margin-top:clamp(44px,6vw,80px);padding-top:24px;border-top:var(--rule);scroll-margin-top:90px}
+#design-requests h3{font-size:clamp(28px,3.3vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.04em;margin:8px 0 12px}
+#design-requests .dr-note{font-size:14px;line-height:1.6;margin:0;color:var(--muted)}
+#design-requests .dr-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0 36px;padding:26px 0;border-block:var(--rule);color:var(--muted);font-size:15px;line-height:1.4}
+#design-requests .dr-stats div+div{border-left:var(--rule);padding-left:clamp(18px,3vw,52px)}
+#design-requests .dr-stats strong{display:block;color:var(--text);font-size:clamp(40px,4.7vw,68px);font-weight:500;line-height:1.08;letter-spacing:-.055em;margin-bottom:6px}
+#design-requests .dr-layout{display:grid;grid-template-columns:1fr 1.14fr;gap:clamp(36px,6vw,92px);align-items:center}
+#design-requests h4{font-size:clamp(22px,2vw,30px);line-height:1.23;letter-spacing:-.025em;font-weight:500;margin:0 0 16px}
+#design-requests .dr-copy{font-size:16px;line-height:1.6;margin:0 0 14px;max-width:54ch}
+#design-requests .dr-link{display:inline-block;margin:6px 0 0;text-decoration:underline;text-underline-offset:5px;font-weight:500}
+#design-requests figure{margin:0;background:#0002;border-radius:14px;padding:clamp(16px,2.1vw,30px);min-width:0}
+#design-requests figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:500;line-height:1.4;color:var(--text)}
+#design-requests figcaption span{font-size:13px;color:var(--muted);font-weight:400}
+#design-requests .dr-bars{display:flex;gap:1%;margin:22px 0 0;padding:0;list-style:none}
+#design-requests .dr-bars li{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;font:13px/1.4 Arial,sans-serif;color:var(--accent)}
+#design-requests .dr-bars b{font-weight:500}
+#design-requests .dr-bars i{width:70%;max-width:38px;background:#858481;border-radius:3px 3px 0 0}
+#design-requests .dr-bars button{cursor:pointer;display:flex;align-items:center;flex-direction:column;gap:8px;border:0;background:none;font:inherit;color:inherit;width:100%;padding:0 0 9px}
+#design-requests .dr-bars button:is(:hover,:focus-visible) i{background:var(--accent)}
 #design-requests .dr-bars .dr-peak i{background:var(--text)}
-#design-requests .dr-peak b{color:var(--text)}
-#design-requests .dr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#494846;border:1px solid #494846;border-radius:16px;overflow:hidden;margin:24px 0 30px}
-#design-requests .dr-stats div{padding:clamp(15px,2.1vw,32px);background:var(--background);color:var(--accent);font-size:clamp(14px,1.1vw,17px);line-height:1.35}
-#design-requests .dr-stats strong{display:block;font-size:clamp(34px,4.3vw,70px);letter-spacing:-.055em;color:var(--text);line-height:1.15;margin-bottom:6px}
-#design-requests .dr-bars button{cursor:pointer;display:flex;align-items:center;flex-direction:column;gap:6px;border:0;background:none;font:inherit;color:inherit;width:100%;padding:0 0 4px}
-#design-requests .dr-bars button:is(:hover,:focus-visible,[aria-pressed=true]) i{background:var(--text)}
-#design-requests .dr-bars button[aria-pressed=true]{color:var(--text);box-shadow:inset 0 -2px currentColor}
-#design-requests .dr-bars button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-#design-requests .dr-readout{font-size:14px;line-height:1.5;padding-top:14px;border-top:1px solid #ffffff38;margin:12px 0 0;color:var(--accent)}
-#design-requests .dr-link{display:inline-block;margin:10px 0 0;text-decoration:underline;text-underline-offset:5px;font-weight:600}
-@media(max-width:760px){#design-requests .dr-stats{grid-template-columns:1fr 1fr}#design-requests .dr-bars{gap:1%}}
-#design-requests details{margin-top:24px;border-top:1px solid #ffffff38}
-#design-requests summary{cursor:pointer;padding:18px 0;font-size:17px;text-align:left}
-#design-requests summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#design-requests .dr-bars button[aria-pressed=true]{color:var(--text);font-weight:700;box-shadow:inset 0 -2px currentColor}
+#design-requests :is(button,summary):focus-visible{outline:2px solid var(--text);outline-offset:2px}
+#design-requests .dr-readout{font-size:14px;line-height:1.5;padding-top:14px;border-top:var(--rule);margin:0;color:var(--accent);font-variant-numeric:tabular-nums}
+#design-requests details{margin-top:36px;border-block:var(--rule)}
+#design-requests summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:16px;list-style:none}
+#design-requests summary::-webkit-details-marker{display:none}
+#design-requests summary::after{content:"+";font:22px/1 Arial}
+#design-requests details[open] summary::after{content:"−"}
 #design-requests dl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0}
-#design-requests dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff25;padding:10px 0;font-size:15px}
+#design-requests dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:var(--rule);padding:10px 0;font-size:15px}
 #design-requests dd{margin:0;font-variant-numeric:tabular-nums}
-#design-requests .dr-note{margin:16px 0 0;font-size:14px;line-height:1.6}
-@media(max-width:800px){#design-requests .dr-layout,#design-requests dl{grid-template-columns:minmax(0,1fr);gap:0}#design-requests figure{margin-top:14px}}
+#design-requests details .dr-note{margin:20px 0}
+@media(max-width:800px){
+  #design-requests .dr-layout,#design-requests dl{grid-template-columns:minmax(0,1fr)}
+  #design-requests .dr-layout{gap:26px}
+  #design-requests .dr-copy{max-width:none}
+  #design-requests .dr-stats{grid-template-columns:1fr 1fr;row-gap:22px;margin:22px 0 26px;padding:20px 0;font-size:14px}
+  #design-requests .dr-stats div:nth-child(3){padding-left:0;border-left:none}
+  #design-requests .dr-bars li{font-size:12px}
+  #design-requests .dr-readout{font-size:13px}
+  #design-requests details{margin-top:24px}
+}
 </style>
 </head>
 
@@ -1089,14 +1102,13 @@ html,body,.top,footer{background-color:#ffffff}
         </div>
         <div class="dr-layout">
           <div>
-            <h4>How crowded was October?</h4>
-            <p class="dr-copy">I grouped eight months of Design Shop requests by deadline. We averaged 59.5 requests a month, but October had 116 due. That’s more than August and September combined. Seeing that spike helps me decide when to reserve printer time or ask a teammate to take a rush job.</p>
-            <p class="dr-copy">I built the intake form in SharePoint and used Power Automate to send each brief to the team. Of the 476 requests due, the team completed 454. Another 21 were cancelled and one remained open.</p>
-            <p class="dr-copy">The export told me when a job was due, but it couldn’t tell me how long it took. For 2027, I added completion dates, equipment and delay reasons to the workflow. I built an Excel dashboard and a weekly email to compare incoming work with finished jobs.</p>
+            <h4>October was our busiest month.</h4>
+            <p class="dr-copy">We averaged 59.5 requests a month. October’s 116 deadlines exceeded August and September combined.</p>
+            <p class="dr-copy">I built a SharePoint form and used Power Automate to send each brief to the team. For 2027, I added completion tracking, an Excel dashboard and a weekly report so we can see how long jobs take and what slows them down.</p>
             <a class="dr-link" href="blog-marketing-automation-workflows.html">How I built the workflow ↗</a>
           </div>
           <figure>
-            <figcaption>Requests by due month · April–November 2026</figcaption>
+            <figcaption>Requests by due month</figcaption>
             <ul class="dr-bars" role="list">
               <li><b>69</b><i aria-hidden="true" style="height:86px"></i>Apr</li>
               <li><b>72</b><i aria-hidden="true" style="height:90px"></i>May</li>
@@ -1115,7 +1127,9 @@ html,body,.top,footer{background-color:#ffffff}
             const root = document.getElementById('design-requests');
             const totals = [[68,1,0],[71,1,0],[38,1,0],[28,0,0],[58,1,0],[44,2,0],[102,13,1],[45,2,0]];
             const bars = root.querySelectorAll('.dr-bars li');
-            root.querySelector('figcaption').textContent = 'Requests due · April–November 2026 · Select a month';
+            const hint = document.createElement('span');
+            hint.textContent = 'Select a month';
+            root.querySelector('figcaption').append(hint);
             bars.forEach((bar, i) => {
               const btn = document.createElement('button');
               btn.type = 'button';
@@ -1135,7 +1149,7 @@ html,body,.top,footer{background-color:#ffffff}
           })();
         </script>
         <details>
-          <summary>See the breakdown of 476 requests by category</summary>
+          <summary>Requests by category</summary>
           <dl>
             <div><dt>Gifts &amp; custom merchandise</dt><dd>88</dd></div>
             <div><dt>Labels &amp; stickers</dt><dd>75</dd></div>
@@ -1149,7 +1163,7 @@ html,body,.top,footer{background-color:#ffffff}
             <div><dt>TVs &amp; digital signage</dt><dd>16</dd></div>
             <div><dt>Photography &amp; headshots</dt><dd>8</dd></div>
           </dl>
-          <p class="dr-note">I assigned one primary category to each brief and excluded eight test entries. The chart and category totals use requested due dates from April 1 through November 30, 2026. The completion rate includes all 476 requests in the denominator, including cancellations. The export lacked finish dates, so it can’t establish on-time delivery.</p>
+          <p class="dr-note">I excluded eight test entries and assigned each request one category. Of 476 requests due, 454 were completed, 21 were cancelled and one remained open. The completion rate includes cancellations. The 2026 export lacked finish dates, so I couldn’t measure on-time delivery.</p>
         </details>
       </article>
     </section>
