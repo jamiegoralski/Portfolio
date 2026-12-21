@@ -956,11 +956,15 @@ html,body,.top,footer{background-color:#ffffff}
 #design-requests .dr-bars button[aria-pressed=true]{color:var(--text);font-weight:700;box-shadow:inset 0 -2px currentColor}
 #design-requests :is(button,summary):focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #design-requests .dr-readout{font-size:14px;line-height:1.5;padding-top:14px;border-top:var(--rule);margin:0;color:var(--accent);font-variant-numeric:tabular-nums}
-#design-requests details{margin-top:36px;border:0}
-#design-requests summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:16px;list-style:none}
+#design-requests details{margin-top:36px;border:0;padding:0}
+#design-requests summary{cursor:pointer;display:flex;align-items:center;width:fit-content;max-width:100%;gap:16px;padding:12px 20px;min-height:46px;border-radius:999px;background:#ffffff14;color:var(--text);font-size:15px;font-weight:500;line-height:1.4;list-style:none}
 #design-requests summary::-webkit-details-marker{display:none}
-#design-requests summary::after{content:"+";font:22px/1 Arial}
-#design-requests details[open] summary::after{content:"−"}
+#design-requests summary::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#design-requests details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#design-requests summary:hover,#design-requests details[open] summary{background:#ffffff22}
+#design-requests summary:focus:not(:focus-visible){outline:none}
+#design-requests details:not([open]) .dr-hide,#design-requests details[open] .dr-show{display:none}
+#design-requests details dl{margin-top:16px}
 #design-requests dl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0}
 #design-requests dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:var(--rule);padding:10px 0;font-size:15px}
 #design-requests dd{margin:0;font-variant-numeric:tabular-nums}
@@ -1149,7 +1153,7 @@ html,body,.top,footer{background-color:#ffffff}
           })();
         </script>
         <details>
-          <summary>Requests by category</summary>
+          <summary><span class="dr-show">Show requests by category</span><span class="dr-hide">Hide requests by category</span></summary>
           <dl>
             <div><dt>Gifts &amp; custom merchandise</dt><dd>88</dd></div>
             <div><dt>Labels &amp; stickers</dt><dd>75</dd></div>
