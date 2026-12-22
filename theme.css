@@ -131,7 +131,6 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
     --accent-rule: rgba(255,178,114,.55);
     --label-font: ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   }
-  html[data-theme="dark"] #home .project-index,
   html[data-theme="dark"] #home .section-heading,
   html[data-theme="dark"] .resume-content .hero > .intro,
   html[data-theme="dark"] .resume-content li::marker,
@@ -177,19 +176,69 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
     color: var(--periwinkle);
   }
 
-  /* Align a short accent with the existing section dividers. */
-  html[data-theme="dark"] :is(.resume-content > .section,#design-requests,#home .work,#home #about,.case-study main > .section) {
-    position: relative;
+  /* Repeat the monogram's geometry in the navigation, labels and signature. */
+  @supports (mask-image: url("images/jg-monogram.svg")) {
+    html[data-theme="dark"] nav[aria-label="Main navigation"]::before {
+      content:""; display:block; flex:none; width:34px; height:36px;
+      background:var(--periwinkle);
+      mask:url("images/jg-monogram.svg") center / contain no-repeat;
+    }
+    html[data-theme="dark"] #contact.portfolio-footer .footer-signature a {
+      position:relative;
+    }
+    html[data-theme="dark"] #contact.portfolio-footer .footer-signature a::before {
+      content:"";position:absolute;inset:8px;background:var(--periwinkle);
+      mask:url("images/jg-monogram.svg") center / contain no-repeat;
+    }
+    html[data-theme="dark"] #contact.portfolio-footer .signature-logo {opacity:0}
+    html[data-theme="dark"] #contact.portfolio-footer .footer-signature a:hover::before {background:var(--periwinkle-hover)}
   }
-  html[data-theme="dark"] :is(.resume-content > .section,#design-requests,#home .work,#home #about,.case-study main > .section)::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 44px;
-    height: 2px;
-    background: var(--periwinkle);
-    pointer-events: none;
+  @media(min-width:701px){
+    html[data-theme="dark"] body nav[aria-label="Main navigation"] {
+      align-items:center;justify-content:space-between;flex-direction:row;
+    }
+    html[data-theme="dark"] body nav[aria-label="Main navigation"] .nav-links {
+      flex:0 1 auto;width:auto;gap:clamp(14px,3vw,38px);flex-wrap:wrap;
+    }
+  }
+  @media(max-width:700px){
+    html[data-theme="dark"] nav[aria-label="Main navigation"]:not(.mobile-menu-ready)::before {display:none}
+    html[data-theme="dark"] nav[aria-label="Main navigation"].mobile-menu-ready::before {
+      position:absolute;top:24px;left:0;width:30px;height:32px;
+    }
+  }
+  html[data-theme="dark"] #home .motion-identity > .wave-pattern,
+  html[data-theme="dark"] #contact.portfolio-footer > .wave-pattern {
+    filter:brightness(0) invert(1) sepia(1) saturate(3.3) hue-rotate(326deg);
+  }
+  html[data-theme="dark"] #home .creative-versatility li:not(:last-child)::after,
+  html[data-theme="dark"] #home .project-index::before,
+  html[data-theme="dark"] body :is(.hero,.blog-header,.article-header,.related-project,.section) .eyebrow::before {
+    content:"";display:inline-block;width:6px;height:6px;flex:none;
+    background:var(--periwinkle);border-radius:0;transform:rotate(45deg);
+    margin:0 11px 2px 1px;
+  }
+  html[data-theme="dark"] #home .creative-versatility li:not(:last-child)::after {
+    margin:0;width:4px;height:4px;
+  }
+  html[data-theme="dark"] #home .project-index,
+  html[data-theme="dark"] body :is(.hero,.blog-header,.article-header,.related-project,.section) .eyebrow {
+    color:var(--accent);
+  }
+  html[data-theme="dark"] #home .section-heading,
+  html[data-theme="dark"] #home #about .expertise h3,
+  html[data-theme="dark"] #home .experience-dates {color:var(--periwinkle)}
+  html[data-theme="dark"] #home #about a.button {
+    background:var(--periwinkle);color:#171717;border-color:var(--periwinkle);
+  }
+  html[data-theme="dark"] #home #about a.button:is(:hover,:focus-visible){
+    background:var(--periwinkle-hover);border-color:var(--periwinkle-hover);
+  }
+  html[data-theme="dark"] #design-requests figure {
+    background:linear-gradient(135deg,var(--accent-wash),transparent 75%),#0002;
+  }
+  html[data-theme="dark"] #design-requests .dr-bars button[aria-pressed=true] {
+    box-shadow:inset 0 -2px var(--periwinkle);
   }
   html[data-theme="dark"] #home .scroll-progress {background: var(--periwinkle)}
   html[data-theme="dark"] #home .project h3 .link-arrow,
