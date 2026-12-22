@@ -951,6 +951,14 @@ html,body,.top,footer{background-color:#ffffff}
 #design-requests .dr-bars li{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;font:13px/1.4 Arial,sans-serif;color:var(--accent)}
 #design-requests .dr-bars b{font-weight:500}
 #design-requests .dr-bars i{width:70%;max-width:38px;background:#858481;border-radius:3px 3px 0 0}
+@media screen and (prefers-reduced-motion:no-preference){
+  .dr-bars.rise-ready i{transform-origin:center bottom;transform:scaleY(0)}
+  .dr-bars.rise-ready.has-risen i{
+    transform:scaleY(1);
+    transition:transform 970ms cubic-bezier(.22,.72,.24,1) var(--bar-delay,0ms);
+  }
+  .dr-bars.rise-ready:focus-within:not(.has-risen) i{transform:scaleY(1)}
+}
 #design-requests .dr-bars button{cursor:pointer;display:flex;align-items:center;flex-direction:column;gap:8px;border:0;background:none;font:inherit;color:inherit;width:100%;padding:0 0 9px}
 #design-requests .dr-bars button:is(:hover,:focus-visible) i{background:var(--accent)}
 #design-requests .dr-bars .dr-peak i{background:var(--text)}
@@ -1288,6 +1296,20 @@ html,body,.top,footer{background-color:#ffffff}
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !window.IntersectionObserver || !window.requestAnimationFrame) return;
 
+  const chart = document.querySelector('#design-requests .dr-bars');
+  let chartObserver;
+  if (chart) {
+    chartObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.4)) return;
+      chart.classList.add('has-risen');
+      chartObserver.disconnect();
+    }, {threshold:0.4});
+    chart.querySelectorAll('i').forEach((bar, i) => {
+      bar.style.setProperty('--bar-delay', (i * 40) + 'ms');
+    });
+    chartObserver.observe(chart);
+    chart.classList.add('rise-ready');
+  }
   const running = new Map();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -1329,6 +1351,8 @@ html,body,.top,footer{background-color:#ffffff}
   document.querySelectorAll('.dr-stats strong, .about-metrics strong').forEach(el => observer.observe(el));
   const stop = () => {
     observer.disconnect();
+    chartObserver?.disconnect();
+    chart?.classList.remove('rise-ready');
     running.forEach(finish => finish());
   };
   motion.addEventListener?.('change', () => { if (motion.matches) stop(); });
