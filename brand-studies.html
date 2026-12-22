@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Brand studies · Jamie Goralski</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161616;color:#fafafa;height:100dvh;display:flex;flex-direction:column;font:14px/1.4 system-ui,sans-serif;color-scheme:dark}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 3%;gap:12px;border-bottom:1px solid #ffffff25}
+strong{letter-spacing:-.025em;font-size:16px}select,button{color:inherit;font:inherit;cursor:pointer;border:1px solid #ffffff30;border-radius:7px;background:#222;padding:10px}
+#colors,button{display:flex;align-items:center;gap:6px}
+button{border-color:transparent;background:transparent;padding:10px 13px;font-size:13px;color:#ccc}
+button span{display:block;width:16px;height:16px;background:var(--swatch);border-radius:100%;box-shadow:-5px 0 var(--base);margin:0 3px}
+button[aria-pressed=true],button:hover{color:white;background:#333;border-color:#555}
+iframe{border:none;flex:1;width:100%;min-height:0}
+@media(max-width:910px){header{display:grid;grid-template-columns:1fr auto;padding:8px 12px;gap:7px}#colors{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:0}button{font-size:12px;padding:7px;flex:1;justify-content:center}select{padding:6px;max-width:50vw}strong{font-size:14px}}
+@media(max-width:530px){button{flex-direction:column;font-size:11px;padding:6px 0}button span{height:13px;width:13px}}
+</style><header><strong>Brand studies</strong><div id="colors" role="group" aria-label="Brand direction"></div>
+<select aria-label="Page"><option value="index.html">Home</option>
+<option value="index.html#design-requests">Design Shop</option>
+<option value="index.html#work">Selected work</option>
+<option value="resume.html">Résumé</option>
+<option value="blog-marketing-automation-workflows.html#my-power-automate-flow">Dog blog · workflow</option>
+<option value="blog-marketing-automation-workflows.html#results-and-takeaways">Dog blog · results</option>
+<option value="index.html#contact">Contact</option>
+</select></header>
+<iframe title="Portfolio preview"></iframe>
+<script>
+const options=[
+ ['Copper','#FFB272','#211A17','#302520','#FFF4DF','#CDBFB1','Georgia,serif','4px'],
+ ['Blueprint','#69B7FF','#0C1726','#13263B','#EDF6FF','#B4C6D6','Arial,sans-serif','2px'],
+ ['Orchid','#E6A1FF','#211627','#35213E','#FFF6FC','#D2BFD6','"halyard-display",Arial,sans-serif','24px'],
+ ['Current','#83DCC8','#383838']
+];
+const css=`
+html[data-theme=dark][data-study]{
+ --periwinkle:var(--brand);--periwinkle-hover:color-mix(in srgb,var(--brand),white 35%);
+ --accent-wash:color-mix(in srgb,var(--brand) 9%,transparent);--accent-rule:color-mix(in srgb,var(--brand) 54%,transparent);
+ --text:var(--paper);--accent:var(--sub);--muted:var(--sub);--surface:var(--panel);--background:var(--base);
+ background:var(--base);color:var(--paper)
+}
+html[data-study] body :is(h1,h2,h3,h4,.hero-description,nav a,.nav-links a:visited,.identity-wordmark){color:var(--paper)}
+html[data-study] body :is(p,figcaption,dt,.project-category,.footer-bottom,.footer-bottom span){color:var(--sub)}
+html[data-study] body :is(nav,.section,.work,.about,.case-nav,.footer-bottom,#design-requests,.about-experience,.about-background){border-color:color-mix(in srgb,var(--sub) 25%,transparent)}
+html[data-study] body nav[aria-label="Main navigation"]{justify-content:space-between;align-items:center;position:relative}
+html[data-study] nav[aria-label="Main navigation"]::before{content:"";display:block;background:var(--brand);width:38px;height:40px;mask:url('images/jg-monogram.svg') center / contain no-repeat}
+@media(max-width:860px){html[data-study] body nav .nav-links{gap:16px}}
+@media(max-width:700px){html[data-study] nav[aria-label="Main navigation"]::before{display:none}html[data-study] nav.mobile-menu-ready[aria-label="Main navigation"]::before{display:block;position:absolute;top:21px;left:0}}
+html[data-study] body :is(.hero h1:not(.identity-wordmark),.article-header h1,.blog-header h1,.project h3,.resume-content h2,.article-body>h2,.hero-description),html[data-study] #design-requests :is(h3,h4){
+ font-family:var(--display);letter-spacing:-.035em;font-weight:var(--weight);line-height:1.14
+}
+html[data-study] #home .identity-wordmark-text,html[data-study] #home .identity-wordmark{color:var(--paper)}
+html[data-study] #home .creative-versatility li:not(:last-child)::after{background:var(--brand);width:5px;height:5px}
+html[data-study] #home .motion-identity{background:radial-gradient(ellipse at center,var(--accent-wash),transparent 73%)}
+html[data-study] #home .section-heading,html[data-study] #home .project-index,html[data-study] body :is(.hero,.article-header,.section,.blog-header,.related-project) .eyebrow{
+ color:var(--brand);font:600 12px/1.5 var(--small);letter-spacing:.1em;text-transform:uppercase
+}
+html[data-study] :is(.resume-content > .section,#design-requests,#home .work,#home #about,.case-study main > .section)::before{display:none}
+html[data-study] #home .project-index::before,html[data-study] body :is(.hero,.article-header,.blog-header) .eyebrow::before{
+ content:"";display:inline-block;width:var(--mark);height:var(--thick);border-radius:var(--curve);background:currentColor;margin-right:10px;vertical-align:middle
+}
+html[data-study] #home .project-photo,html[data-study] .post-image{border-radius:var(--curve);overflow:hidden}
+html[data-study] #design-requests{--rule:1px solid color-mix(in srgb,var(--sub) 25%,transparent)}
+html[data-study] #design-requests .dr-stats{background:var(--panel);padding-inline:clamp(12px,2vw,32px);border:0;border-radius:var(--curve)}
+html[data-study] #design-requests .dr-stats strong{font-family:var(--display);font-variant-numeric:lining-nums}
+html[data-study] #design-requests figure,html[data-study] .article-body :is(.request-flow-actions li,.request-receipt){background:var(--panel);border-radius:var(--curve)}
+html[data-study] #design-requests .dr-bars li:not(.dr-peak) button:not(:hover,:focus-visible) i{background:color-mix(in srgb,var(--brand) 28%,var(--sub) 72%);opacity:.6}
+html[data-study] #design-requests summary,html[data-study] #contact.portfolio-footer .contact-action,html[data-study] body a.button{border-radius:var(--curve)}
+html[data-study] #design-requests summary{color:var(--brand);background:var(--panel)}
+html[data-study] #design-requests summary:hover,html[data-study] #design-requests details[open] summary{background:var(--accent-wash)}
+html[data-study] body a.button{background:var(--brand);color:var(--base)}
+html[data-study] .resume-content .section h2{color:var(--paper)}
+html[data-study] .resume-content .section h2::before{content:"";display:inline-block;width:var(--mark);height:var(--thick);background:var(--brand);vertical-align:middle;border-radius:var(--curve);margin-right:12px}
+html[data-study] #contact.portfolio-footer{background:var(--panel)}
+html[data-study=Copper] #home .hero-description,html[data-study=Copper] #design-requests h4{font-style:italic}
+html[data-study=Blueprint] #home .motion-identity{background-image:linear-gradient(var(--accent-wash) 1px,transparent 1px),linear-gradient(90deg,var(--accent-wash) 1px,transparent 1px);background-size:48px 48px}
+html[data-study=Orchid] #home .motion-identity{background:radial-gradient(ellipse at 50% 55%,#693B7655,transparent 71%)}
+`;
+const frame=document.querySelector('iframe'),page=document.querySelector('select'),group=document.querySelector('#colors');
+let current=0;
+function paint(){
+ const doc=frame.contentDocument;
+ if(!doc||!doc.head)return;
+ const root=doc.documentElement;
+ let sheet=doc.getElementById('brand-study');
+ if(!sheet){sheet=doc.createElement('style');sheet.id='brand-study';doc.head.append(sheet)}
+ if(current===3){sheet.textContent='';delete root.dataset.study;return}
+ const [name,brand,base,panel,paper,sub,display,curve]=options[current];
+ const tokens={brand,base,panel,paper,sub,display,curve,weight:[400,600,500][current],mark:['24px','9px','10px'][current],thick:['2px','9px','10px'][current],small:current===1?'monospace':'Arial,sans-serif'};
+ root.dataset.study=name;
+ sheet.textContent='html[data-study]{'+Object.entries(tokens).map(([k,v])=>'--'+k+':'+v+';').join('')+'}'+css;
+}
+function pick(i){
+ current=i;
+ Array.from(group.children).forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));
+ history.replaceState(null,'','#'+page.selectedIndex+'-'+i);
+ paint();
+}
+options.forEach(([name,hex,base],i)=>{
+ const btn=document.createElement('button');
+ btn.title=name+' '+hex;
+ btn.style.setProperty('--swatch',hex);btn.style.setProperty('--base',base);
+ btn.append(document.createElement('span'),name);
+ btn.onclick=()=>pick(i);group.append(btn);
+});
+const start=location.hash.slice(1).split('-').map(Number);
+if(page.options[start[0]])page.selectedIndex=start[0];
+frame.onload=paint;
+page.onchange=()=>{frame.src=page.value;pick(current)};
+pick(options[start[1]]?start[1]:0);
+frame.src=page.value;
+</script></html>
