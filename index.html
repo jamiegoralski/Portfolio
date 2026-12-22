@@ -1282,6 +1282,58 @@ html,body,.top,footer{background-color:#ffffff}
 })();
 </script>
 <script src="portfolio-mobile-navigation.js?v=20261104-mobile-clean" defer></script>
+<script id="homepage-count-up">
+(() => {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !window.IntersectionObserver || !window.requestAnimationFrame) return;
+
+  const running = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.15) continue;
+      const el = entry.target;
+      observer.unobserve(el);
+      const label = el.textContent.trim();
+      const parts = /^(\d+)(?:\.(\d+))?([+%]?)$/.exec(label);
+      if (!parts || motion.matches || running.has(el)) continue;
+      const decimals = (parts[2] || '').length;
+      const units = Number(parts[1] + (parts[2] || ''));
+      const scale = 10 ** decimals;
+      // Keep the true value available to assistive technology throughout.
+      const visual = document.createElement('span');
+      visual.setAttribute('aria-hidden','true');
+      const original = document.createElement('span');
+      original.textContent = label;
+      original.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+      visual.style.cssText = 'display:inline;color:inherit;font:inherit;font-variant-numeric:tabular-nums;margin:0';
+      el.replaceChildren(original,visual);
+      const start = performance.now();
+      let frame;
+      const finish = () => {
+        cancelAnimationFrame(frame);
+        el.textContent = label;
+        running.delete(el);
+      };
+      const tick = now => {
+        const t = Math.max(0,(now - start) / 1250);
+        if (t >= 1 || motion.matches) return finish();
+        const value = Math.floor(units * (1 - (1 - t) ** 3));
+        visual.textContent = (value / scale).toFixed(decimals) + parts[3];
+        frame = requestAnimationFrame(tick);
+      };
+      running.set(el,finish);
+      tick(start);
+    }
+  }, {threshold:0.15});
+  document.querySelectorAll('.dr-stats strong, .about-metrics strong').forEach(el => observer.observe(el));
+  const stop = () => {
+    observer.disconnect();
+    running.forEach(finish => finish());
+  };
+  motion.addEventListener?.('change', () => { if (motion.matches) stop(); });
+  window.addEventListener('beforeprint',stop,{once:true});
+})();
+</script>
 <script id="scroll-progress-script">
 (() => {
   const bar = document.querySelector('.scroll-progress');
