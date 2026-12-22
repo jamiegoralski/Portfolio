@@ -18,7 +18,7 @@ button[aria-pressed=true]::before{box-shadow:0 0 0 3px #151515,0 0 0 5px var(--s
 :focus-visible{outline:2px solid white;outline-offset:2px}
 output{min-width:125px;display:block}
 iframe{width:100%;flex:1;min-height:0;border:0}
-@media(max-width:900px){header{display:grid;grid-template-columns:1fr auto;gap:10px 12px}#colors{grid-row:2;grid-column:1/-1;justify-content:center}output{text-align:right}header>div:first-child{display:none}select{min-width:0}button{width:min(44px,13vw)}}
+@media(max-width:900px){header{display:grid;grid-template-columns:1fr auto;gap:10px 12px}#colors{grid-row:2;grid-column:1/-1;justify-content:center}output{text-align:right}header>div:first-child{display:none}select{min-width:0}button{width:min(44px,calc((100vw - 56px)/7))}}
 </style>
 <header>
 <div><strong>Accent preview</strong><small>Jamie Goralski</small></div>
@@ -37,7 +37,7 @@ iframe{width:100%;flex:1;min-height:0;border:0}
 <script>
 const options = [
  ['Periwinkle','#99ACFF'],['Sea glass','#83DCC8'],['Pistachio','#C5D6A4'],
- ['Butter','#F4E49B'],['Persimmon','#FF9277'],['Dusty rose','#ECA8BE']
+ ['Butter','#F4E49B'],['Persimmon','#FF9277'],['Dusty rose','#ECA8BE'],['Cherry red','#FF686F']
 ];
 const frame=document.querySelector('iframe'), page=document.querySelector('select'), group=document.querySelector('#colors');
 let current=0;
