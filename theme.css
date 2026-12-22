@@ -122,13 +122,13 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
   #home .project:hover h3 .link-arrow{transform:none}
 }
 
-/* Sea Glass accents. Keep the existing variable names for the color preview. */
+/* Copper accents. Keep the existing variable names for the color preview. */
 @media screen {
   html[data-theme="dark"] {
-    --periwinkle: #83dcc8;
-    --periwinkle-hover: #b0e9dc;
-    --accent-wash: rgba(131,220,200,.09);
-    --accent-rule: rgba(131,220,200,.55);
+    --periwinkle: #ffb272;
+    --periwinkle-hover: #ffcda3;
+    --accent-wash: rgba(255,178,114,.09);
+    --accent-rule: rgba(255,178,114,.55);
     --label-font: ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   }
   html[data-theme="dark"] #home .project-index,
@@ -212,7 +212,7 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
     background: var(--accent-wash);
   }
   html[data-theme="dark"] #design-requests details[open] summary,
-  html[data-theme="dark"] #design-requests summary:hover {background:rgba(131,220,200,.16)}
+  html[data-theme="dark"] #design-requests summary:hover {background:rgba(255,178,114,.16)}
   html[data-theme="dark"] :is(a,button,summary):focus-visible {outline-color:var(--periwinkle-hover)}
   html[data-theme="dark"] ::selection {color:#171717;background:var(--periwinkle-hover)}
 }
