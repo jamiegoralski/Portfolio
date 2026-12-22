@@ -52,7 +52,7 @@ function paint(){
  style.setProperty('--accent-rule','rgba('+rgb+',.55)');
  let sheet=doc.getElementById('preview-tones');
  if(!sheet){sheet=doc.createElement('style');sheet.id='preview-tones';doc.head.append(sheet)}
- sheet.textContent='html[data-theme="dark"] #design-requests details[open] summary,html[data-theme="dark"] #design-requests summary:hover{background:rgba('+rgb+',.16)}';
+ sheet.textContent='html[data-theme=dark] #home .project-index,html[data-theme=dark] #home .section-heading,html[data-theme=dark] .resume-content .hero>.intro,html[data-theme=dark] body .eyebrow,html[data-theme=dark] #design-requests .dr-stats div:nth-child(3) strong,html[data-theme=dark] #design-requests .dr-bars .dr-peak button,html[data-theme=dark] #design-requests summary::after{color:var(--periwinkle)}html[data-theme=dark] #design-requests .dr-bars .dr-peak i,html[data-theme=dark] #contact.portfolio-footer .contact-action[href^="mailto:"]{background:var(--periwinkle);color:#171717}html[data-theme="dark"] #design-requests details[open] summary,html[data-theme="dark"] #design-requests summary:hover{background:rgba('+rgb+',.16)}';
 }
 function pick(i){
  current=i;
