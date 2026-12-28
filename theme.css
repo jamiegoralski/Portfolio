@@ -160,12 +160,16 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
  #home #work-heading{margin:0 0 24px}
  #home .career-head{margin-bottom:24px}
  #home #work{border-top:0}
- html[data-theme="dark"] #home :is(.hero-description,.project h3,#design-requests h4,#about h3,#about .team-testimonial blockquote p),
+ html[data-theme="dark"] #home :is(.project h3,#design-requests h4,#about h3),
  html[data-theme="dark"] #top :is(.hero .intro,.blog-header .intro,.article-header .intro,.section h3,.article-body h3) {
    font:500 var(--subhead)/1.35 var(--portfolio-font);
    letter-spacing:-.022em;text-transform:none;text-wrap:pretty;
  }
- html[data-theme="dark"] #home .hero-description {max-width:56ch;text-wrap:balance}
+ html[data-theme="dark"] #home :is(.hero-description,#about .team-testimonial blockquote p) {
+   font:400 clamp(24px,2.65vw,36px)/1.35 var(--portfolio-font);
+   letter-spacing:-.03em;text-wrap:balance;
+ }
+ html[data-theme="dark"] #home .hero-description {max-width:56ch}
  html[data-theme="dark"] #home :is(.career-grid strong,#design-requests .dr-stats strong),
  html[data-theme="dark"] #top :is(.project-scale dd,.results-grid dd,.request-result>strong) {
    font:500 var(--metric)/1.1 var(--portfolio-font);
