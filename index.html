@@ -1000,7 +1000,18 @@ html,body,.top,footer{background-color:#ffffff}
 .career-head a{font-size:15px;text-underline-offset:5px}
 .career-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
 .career-grid a{color:var(--text);font-size:16px;line-height:1.35;text-decoration:none}
-.career-grid a:hover{text-decoration:underline;text-underline-offset:4px}
+.career-grid a,.career-head a{transition:color .18s ease;text-decoration:none}
+#home .career a:is(:hover,:focus-visible){text-decoration:none;color:var(--iris)}
+#home .career-head a:is(:hover,:focus-visible){color:white}
+.career-grid strong{transition:filter .18s ease}
+.career-grid a:is(:hover,:focus-visible) strong{filter:brightness(1.18)}
+#home .career a:focus-visible{outline:2px solid var(--iris);outline-offset:5px;border-radius:3px}
+#home #about :is(.experience-dates,.eyebrow,.testimonial-label,.about-tools h3,.expertise-details h3){color:#c7bdff}
+#home #about .team-testimonial blockquote{border-left:2px solid var(--iris);padding-left:clamp(15px,2vw,28px)}
+#home #about .button{background:var(--glow);color:#17151f}
+#home #about .button:hover{background:#d4cdff}
+#home #contact .footer-bottom .link-arrow,#home #contact .footer-bottom a:hover{color:#d2caff}
+#home #contact .footer-bottom{border-top-color:#b6abff55}
 .career-grid small{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:6px}
 .career-grid strong{display:block;font-size:clamp(40px,4.8vw,68px);font-weight:500;line-height:1.12;letter-spacing:-.045em;margin-bottom:8px;color:var(--iris)}
 @supports(background-clip:text){.career-grid strong{background:var(--glow);background-clip:text;color:transparent}}
@@ -1009,12 +1020,18 @@ html,body,.top,footer{background-color:#ffffff}
 #design-requests .dr-bars li i{background:#8279b3;transition:height .32s,background-color .2s}
 #design-requests .dr-bars li.dr-peak i,#design-requests .dr-bars li button:hover i{background:linear-gradient(#c6b4ff,#876aff 55%,#5736ca)}
 #design-requests .dr-bars li button[aria-pressed=true],#design-requests .dr-readout{color:#c7bfff}
-#design-requests .switch{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+#design-requests .switch{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 #design-requests .switch button{background:transparent;border:1px solid #ffffff40;color:#eeeaff;border-radius:24px;cursor:pointer;padding:8px 13px;font:inherit;font-size:13px}
 #design-requests .switch button[aria-pressed=true],#design-requests details[open] summary{background:var(--indigo);color:white;border-color:#9e8eff}
-#design-requests .dr-bars{min-height:200px}
+#design-requests .dr-bars{gap:0;margin-top:16px;min-height:0}
+#design-requests .dr-bars button{gap:5px;padding-bottom:7px}
+#design-requests .dr-bars li i{width:78%;max-width:54px}
+#design-requests .dr-layout{gap:clamp(24px,4vw,60px)}
+#design-requests figure{padding:clamp(14px,1.6vw,23px)}
+#design-requests .dr-stats{margin:22px 0 26px;padding:20px 0}
+#design-requests details{margin-top:22px}
 #design-requests dl div{background:linear-gradient(to right,#a495ff,#7755ed) left bottom / var(--share) 2px no-repeat}
-#design-requests .dr-readout{min-height:68px}
+#design-requests .dr-readout{min-height:0;padding-top:10px}
 @media(max-width:800px){.career-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}.career-grid a{font-size:15px}#design-requests .switch button{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){#design-requests .dr-bars li i{transition:none}}
 </style></head>
@@ -1200,7 +1217,7 @@ function render(){
   button.setAttribute('aria-pressed',String(i===selected));
   li.classList.toggle('dr-peak',i===selected);
   button.querySelector('b').textContent=n;
-  button.querySelector('i').style.height=(145*n/max)+'px';
+  button.querySelector('i').style.height=(120*n/max)+'px';
  });
  const [done,cancelled,open]=totals[selected],due=values[selected][0];
  const rate=(100*done/due).toFixed(1);
