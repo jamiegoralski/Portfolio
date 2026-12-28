@@ -84,29 +84,7 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
 #home #contact>.container{position:relative}
 @media(max-width:700px){#home #contact::before{background-size:480px auto;opacity:.035}}
 
-/* Technical accents: quiet monospace labels and precise project interactions. */
-#home{
-  --label-font:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-}
-#home .section-heading,
-#home .project-category,
-#home .creative-versatility li,
-#home #about .expertise h3,
-#home #about .about-background .eyebrow,
-#home .experience-dates{
-  font-family:var(--label-font);
-  font-weight:400;
-}
-#home .section-heading{
-  font-size:13px;line-height:1.6;letter-spacing:.1em;text-transform:uppercase;
-}
-#home .project-category{
-  font-size:12px;line-height:1.8;letter-spacing:.015em;text-wrap:pretty;
-}
-#home .creative-versatility li{font-size:12px;line-height:1.7;letter-spacing:.015em}
-#home #about .expertise h3,
-#home #about .about-background .eyebrow,
-#home .experience-dates{font-size:12px;letter-spacing:.06em}
+#home{--label-font:Arial,Helvetica,sans-serif}
 #home .project h3 .link-arrow{
   display:inline-block;transition:transform 220ms ease;
 }
@@ -156,4 +134,58 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
   html[data-theme="dark"] #contact.portfolio-footer .footer-bottom {border-top-color:#b6abff55}
   html[data-theme="dark"] #contact.portfolio-footer .footer-bottom :is(.link-arrow,a:hover) {color:var(--lavender)}
   html[data-theme="dark"] #contact.portfolio-footer .contact-action:hover {background:#b6abff14;border-color:var(--iris)}
+}
+
+/* One type scale for editorial content. Brand marks and artwork keep their own typography. */
+@media screen {
+ html[data-theme="dark"] {
+   --portfolio-font:Arial,Helvetica,sans-serif;
+   --page-title:clamp(32px,4.3vw,56px);
+   --section-title:clamp(24px,2.2vw,30px);
+   --subhead:clamp(20px,1.65vw,22px);
+   --metric:clamp(36px,4vw,52px);
+   --copy:16px;
+   --caption:14px;
+ }
+ html[data-theme="dark"] :is(#top,#home) {font-family:var(--portfolio-font)}
+ html[data-theme="dark"] #top h1 {
+   font:600 var(--page-title)/1.08 var(--portfolio-font);
+   letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere;
+ }
+ html[data-theme="dark"] #home :is(#highlights,#work-heading,#about-heading,#dr-title),
+ html[data-theme="dark"] #top :is(.section,.collection,.post-summary,.article-body,.closing,.outcome,.related-project) h2 {
+   font:500 var(--section-title)/1.2 var(--portfolio-font);
+   letter-spacing:-.035em;text-transform:none;text-align:left;text-wrap:pretty;
+ }
+ #home #work-heading{margin:0 0 24px}
+ #home .career-head{margin-bottom:24px}
+ #home #work{border-top:0}
+ html[data-theme="dark"] #home :is(.hero-description,.project h3,#design-requests h4,#about h3,#about .team-testimonial blockquote p),
+ html[data-theme="dark"] #top :is(.hero .intro,.blog-header .intro,.article-header .intro,.section h3,.article-body h3) {
+   font:500 var(--subhead)/1.35 var(--portfolio-font);
+   letter-spacing:-.022em;text-transform:none;text-wrap:pretty;
+ }
+ html[data-theme="dark"] #home .hero-description {max-width:56ch;text-wrap:balance}
+ html[data-theme="dark"] #home :is(.career-grid strong,#design-requests .dr-stats strong),
+ html[data-theme="dark"] #top :is(.project-scale dd,.results-grid dd,.request-result>strong) {
+   font:500 var(--metric)/1.1 var(--portfolio-font);
+   letter-spacing:-.04em;font-variant-numeric:lining-nums;
+ }
+ html[data-theme="dark"] #home :is(.career-grid a,.project-about p,#design-requests .dr-copy,#about .about-story>p,#about .about-tools p,#about .focus-list li,#about .about-background p:not(.eyebrow)),
+ html[data-theme="dark"] #top :is(.article-body>p,.section p,.post-summary>p,.story-grid p,.detail-list li,.closing p,.outcome p):not(.eyebrow,.post-meta,.step-label,.tag,.credit) {
+   font:400 var(--copy)/1.55 var(--portfolio-font);letter-spacing:normal;
+ }
+ html[data-theme="dark"] #home :is(.career-head a,.career-grid small,.creative-versatility li,.project-category,#design-requests .dr-note,#design-requests .dr-stats div,#about .experience-dates),
+ html[data-theme="dark"] #top :is(.post-meta,.step-label,.results-grid dt,.project-scale dt,.case-nav a,.back-link,.read-post,.collection-links a) {
+   font:400 var(--caption)/1.5 var(--portfolio-font);letter-spacing:normal;
+ }
+ html[data-theme="dark"] #home :is(.project-index,#about .eyebrow,#about .testimonial-label),
+ html[data-theme="dark"] #top :is(.eyebrow,.brand-copy .tag) {
+   font:500 13px/1.45 var(--portfolio-font);letter-spacing:.055em;text-transform:uppercase;
+ }
+ @media(max-width:700px){
+   html[data-theme="dark"] #home .creative-versatility li{font-size:13px}
+   html[data-theme="dark"] #home .career-grid strong{font-size:36px}
+   #home .career-head{gap:8px;margin-bottom:18px}
+ }
 }
