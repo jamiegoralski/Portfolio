@@ -1029,7 +1029,12 @@ html,body,.top,footer{background-color:#ffffff}
 #design-requests .dr-layout{gap:clamp(24px,4vw,60px)}
 #design-requests figure{padding:clamp(14px,1.6vw,23px)}
 #design-requests .dr-stats{margin:22px 0 26px;padding:20px 0}
-#design-requests details{margin-top:22px}
+#design-requests{--category-gap:22px;--category-height:46px}
+#design-requests details{margin-top:var(--category-gap)}
+#design-requests summary{min-height:var(--category-height)}
+@media(min-width:801px){
+  #design-requests .dr-layout figure{align-self:end;position:relative;top:calc(var(--category-gap) + var(--category-height))}
+}
 #design-requests dl div{background:linear-gradient(to right,#a495ff,#7755ed) left bottom / var(--share) 2px no-repeat}
 #design-requests .dr-readout{min-height:0;padding-top:10px}
 @media(max-width:800px){.career-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}.career-grid a{font-size:15px}#design-requests .switch button{padding:8px 10px}}
