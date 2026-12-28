@@ -121,3 +121,39 @@ nav[aria-label="Main navigation"] .mobile-nav-toggle{display:none}
   #home .project h3 .link-arrow{transition:none}
   #home .project:hover h3 .link-arrow{transform:none}
 }
+
+/* Shared portfolio accents. Keep print and embedded campaign artwork independent. */
+@media screen {
+  html[data-theme="dark"] {
+    --iris:#b6abff;
+    --lavender:#d2caff;
+    --glow:linear-gradient(110deg,#94aeff,#c1a6ff);
+  }
+  html[data-theme="dark"] ::selection {background:#5736ca;color:#fff}
+  html[data-theme="dark"] body :is(a,button,summary):focus-visible {
+    outline:2px solid var(--iris);outline-offset:4px;
+  }
+  html[data-theme="dark"] body :is(nav,.collection-links) a:is(:hover,:focus-visible,[aria-current="page"]),
+  html[data-theme="dark"] body :is(.project h3,.post-summary h2,.resume-content h3) a:hover {
+    color:var(--iris);
+  }
+  html[data-theme="dark"] #top :is(.eyebrow,.step-label,.brand-copy .tag,.project-scale dd,.results-grid dd,.request-result>strong),
+  html[data-theme="dark"] #top :is(.read-post,.back-link,.related-project a,.article-end a,.case-nav a,.collection-links a),
+  html[data-theme="dark"] #top .resume-content .section h2,
+  html[data-theme="dark"] #home .project .link-arrow {
+    color:var(--iris);
+  }
+  html[data-theme="dark"] #top :is(.read-post,.back-link,.related-project a,.article-end a,.case-nav a,.collection-links a):hover {
+    color:#ede9ff;text-decoration-color:var(--iris);
+  }
+  html[data-theme="dark"] #top :is(.resume-content,.article-body,.workflow) li::marker {color:var(--iris)}
+  html[data-theme="dark"] #top .button {background:var(--glow);color:#17151f}
+  html[data-theme="dark"] #top .button:hover {background:var(--lavender)}
+  html[data-theme="dark"] #top :is(.case-nav,.collection-links,.article-end,.related-project,.resume-content .section) {
+    border-color:#b6abff55;
+  }
+  html[data-theme="dark"] #top .signage-dot[aria-pressed="true"]::after {background:var(--iris)}
+  html[data-theme="dark"] #contact.portfolio-footer .footer-bottom {border-top-color:#b6abff55}
+  html[data-theme="dark"] #contact.portfolio-footer .footer-bottom :is(.link-arrow,a:hover) {color:var(--lavender)}
+  html[data-theme="dark"] #contact.portfolio-footer .contact-action:hover {background:#b6abff14;border-color:var(--iris)}
+}
