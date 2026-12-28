@@ -741,10 +741,10 @@ html,body,.top,footer{background-color:#ffffff}
 }
 
 /* Compact specialties row beneath the home animation. */
-.creative-versatility{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 14px;list-style:none;margin:0 0 28px;padding:0;border:0}
-.creative-versatility li{display:flex;align-items:center;gap:14px;margin:0;padding:0;color:var(--muted);font-size:14px;font-weight:400;line-height:1.6;letter-spacing:0}
-.creative-versatility li:not(:last-child)::after{content:"";display:block;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.55}
-@media(max-width:520px){.creative-versatility{margin-bottom:24px;gap:7px 10px}.creative-versatility li{font-size:13px;gap:10px}}
+
+
+
+
 
 /* Direct contact links near the introduction and in Connect. */
 .recruiter-contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
@@ -1025,7 +1025,7 @@ html,body,.top,footer{background-color:#ffffff}
 #design-requests .switch button[aria-pressed=true],#design-requests details[open] summary{background:var(--indigo);color:white;border-color:#9e8eff}
 #design-requests .dr-bars{gap:0;margin-top:16px;min-height:0}
 #design-requests .dr-bars button{gap:5px;padding-bottom:7px}
-#design-requests .dr-bars li i{width:78%;max-width:54px}
+#design-requests .dr-bars li i{width:70%;max-width:38px}
 #design-requests .dr-layout{gap:clamp(24px,4vw,60px)}
 #design-requests figure{padding:clamp(14px,1.6vw,23px)}
 #design-requests .dr-stats{margin:22px 0 26px;padding:20px 0}
@@ -1034,9 +1034,35 @@ html,body,.top,footer{background-color:#ffffff}
 #design-requests .dr-readout{min-height:0;padding-top:10px}
 @media(max-width:800px){.career-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}.career-grid a{font-size:15px}#design-requests .switch button{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){#design-requests .dr-bars li i{transition:none}}
-</style></head>
+</style><style>
+/* Keep the original animation proportions inside a shorter opening. */
+#home .hero{padding:0 0 14px}
+#home .motion-identity{height:clamp(150px,15vw,198px);min-height:0;margin-bottom:14px}
+#home .identity-canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+#home .hero-description{font-size:clamp(19px,1.85vw,28px);line-height:1.32;max-width:80ch;letter-spacing:-.025em}
+#home .career{margin-top:12px;padding:20px 0 22px}
+#home .career-head{margin-bottom:14px}
+#home .work{padding-top:36px}
+#home #work-heading{margin-bottom:24px}
+#home .motion-identity>.wave-pattern{filter:none;animation:none;opacity:.14;background:var(--glow);mask:url("images/halftone-wave-traced.svg?v=7") center / 100% auto no-repeat}
+#home .motion-identity>.wave-pattern.is-interactive{mask:none;background:none;opacity:.66}
+#home .motion-identity .pattern-dot{fill:url(#hero-violet) #aa91ff}
+@media(max-width:700px){
+ #home .motion-identity{height:138px;margin-bottom:12px}
+ #home .motion-identity>.wave-pattern{width:100vw;height:65vw}
+ #home .career-grid{row-gap:16px}
+ #home .career-grid small{font-size:13px}
+ #home .work{padding-top:28px}
+}
+</style>
+</head>
 
 <body id="home">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <linearGradient id="hero-violet" gradientUnits="userSpaceOnUse" x1="0" y1="460" x2="1104" y2="260">
+      <stop stop-color="#8dafff"/><stop offset=".5" stop-color="#8664ff"/><stop offset="1" stop-color="#cc9cff"/>
+    </linearGradient>
+  </defs></svg>
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="top">
     <div class="container">
@@ -1060,13 +1086,6 @@ html,body,.top,footer{background-color:#ffffff}
           </div>
           <button class="motion-control" type="button" hidden>Pause animation</button>
         </div>
-        <ul class="creative-versatility" aria-label="Creative and technical specialties">
-          <li>Graphic Design</li>
-          <li>Digital Signage</li>
-          <li>HTML Email</li>
-          <li>Web Development</li>
-          <li>Workflow Automation</li>
-        </ul>
         <div class="hero-intro">
           <div>
             <p class="hero-description">Creating branded content, building web tools, and automating workflows for hospitality and events.</p>
@@ -1217,7 +1236,7 @@ function render(){
   button.setAttribute('aria-pressed',String(i===selected));
   li.classList.toggle('dr-peak',i===selected);
   button.querySelector('b').textContent=n;
-  button.querySelector('i').style.height=(120*n/max)+'px';
+  button.querySelector('i').style.height=(145*n/max)+'px';
  });
  const [done,cancelled,open]=totals[selected],due=values[selected][0];
  const rate=(100*done/due).toFixed(1);
@@ -1308,7 +1327,7 @@ render();
   if (preference.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const animations = new Set();
   const selector = [
-    '.hero-description', '.creative-versatility li', '.section-heading',
+    '.hero-description', '.section-heading',
     '.project-index', '.project > h3', '.project-category', '.project-about > p',
     '.about-story > h2', '.about-story > p', '.about-experience > h3',
     '.experience-entry', '.expertise-details > h3', '.focus-list > li',
